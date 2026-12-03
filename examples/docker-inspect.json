@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "/cache",
+    "NetworkSettings": {"Ports": {"6379/tcp": [{"HostIp": "0.0.0.0", "HostPort": "6379"}, {"HostIp": "::", "HostPort": "6379"}]}},
+    "HostConfig": {"PortBindings": {"6379/tcp": [{"HostIp": "", "HostPort": "6379"}]}}
+  },
+  {
+    "Name": "/cache-replica",
+    "NetworkSettings": {"Ports": {}},
+    "HostConfig": {"PortBindings": {"6379/tcp": [{"HostIp": "127.0.0.1", "HostPort": "6379"}]}}
+  },
+  {
+    "Name": "/random-port",
+    "NetworkSettings": {"Ports": {"80/tcp": [{"HostIp": "0.0.0.0", "HostPort": ""}], "443/tcp": null}},
+    "HostConfig": {"PortBindings": {}}
+  }
+]

@@ -1,0 +1,2 @@
+error: tcp host port 6379 is published by both cache and cache-replica
+1 collision, 0 warnings

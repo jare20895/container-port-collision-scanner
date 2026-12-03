@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: container-port-collision-scanner
+abstract: "Scan Docker, Compose, Kubernetes, and env files for likely local port conflicts."
+authors:
+  - name: "Justin Are"
+license: MIT
+repository-code: https://github.com/jare20895/container-port-collision-scanner

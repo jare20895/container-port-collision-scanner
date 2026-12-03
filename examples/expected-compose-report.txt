@@ -1,0 +1,4 @@
+error: tcp host port 8080 is published by both web and api
+error: tcp host port 8080 is published by both web and admin-ui
+error: tcp host port 8080 is published by both api and admin-ui
+3 collisions, 0 warnings

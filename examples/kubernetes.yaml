@@ -1,0 +1,49 @@
+# Synthetic manifests: two workloads that want node port 9100 and one DNS pod on the host network.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-exporter
+spec:
+  template:
+    spec:
+      containers:
+        - name: exporter
+          image: example/node-exporter
+          ports:
+            - containerPort: 9100
+              hostPort: 9100
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: debug
+spec:
+  containers:
+    - name: metrics
+      image: example/metrics
+      ports:
+        - containerPort: 8000
+          hostPort: 9100
+          hostIP: 10.0.0.7
+        - containerPort: 8001          # no hostPort: not on the node's ports
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dns
+spec:
+  hostNetwork: true
+  containers:
+    - name: coredns
+      image: example/coredns
+      ports:
+        - containerPort: 53
+          protocol: UDP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ignored
+spec:
+  ports:
+    - port: 80

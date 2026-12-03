@@ -1,0 +1,3 @@
+warning: Pod/dns/coredns publishes privileged host port 53
+error: tcp host port 9100 is published by both DaemonSet/node-exporter/exporter and Pod/debug/metrics
+1 collision, 1 warning

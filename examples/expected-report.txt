@@ -1,0 +1,6 @@
+warning: web publishes privileged host port 443
+warning: dns publishes privileged host port 53
+error: tcp host port 8080 is published by both web and api
+error: tcp host port 8080 is published by both web and metrics
+error: tcp host port 8080 is published by both api and metrics
+3 collisions, 2 warnings

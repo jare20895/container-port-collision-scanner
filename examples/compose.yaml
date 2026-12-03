@@ -1,0 +1,24 @@
+# Synthetic Compose file for the scanner's tests and demo.
+services:
+  web:
+    image: nginx
+    ports:
+      - "8080:80"
+      - "${HTTPS_PORT:-443}:443"
+  api:
+    image: example/api
+    ports:
+      - "127.0.0.1:${API_PORT}:8000"
+      - "9000-9001:9000-9001/udp"
+  admin:
+    image: example/admin
+    container_name: admin-ui
+    ports:
+      - target: 3000
+        published: "${API_PORT}"
+        host_ip: "::"
+        protocol: tcp
+  worker:
+    image: example/worker
+    ports:
+      - "5000"          # container port only; Docker picks the host port
